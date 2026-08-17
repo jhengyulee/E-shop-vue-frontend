@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --soft-bg: #e0e5ec;
+  --soft-text: #3d4852;
+  --soft-muted: #6b7280;
+  --soft-accent: #6c63ff;
+  --soft-accent-light: #8b84ff;
+  --soft-success: #38b2ac;
+  --soft-danger: #b15a6b;
+  --soft-shadow-dark: rgb(163 177 198 / 0.65);
+  --soft-shadow-light: rgb(255 255 255 / 0.58);
+  --soft-raised: 9px 9px 16px var(--soft-shadow-dark), -9px -9px 16px var(--soft-shadow-light);
+  --soft-raised-hover: 12px 12px 20px rgb(163 177 198 / 0.7), -12px -12px 20px rgb(255 255 255 / 0.6);
+  --soft-raised-small: 5px 5px 10px var(--soft-shadow-dark), -5px -5px 10px var(--soft-shadow-light);
+  --soft-inset: inset 6px 6px 10px var(--soft-shadow-dark), inset -6px -6px 10px var(--soft-shadow-light);
+  --soft-inset-deep: inset 10px 10px 20px rgb(163 177 198 / 0.7), inset -10px -10px 20px rgb(255 255 255 / 0.6);
+  --soft-display: 'Plus Jakarta Sans', Arial, sans-serif;
+  --soft-body: 'DM Sans', Arial, sans-serif;
+  --soft-page-width: 1280px;
+  --soft-page-gutter: clamp(20px, 4vw, 56px);
+  --soft-page-space: clamp(40px, 7vw, 92px);
+  --soft-radius-card: 32px;
+  --soft-radius-control: 16px;
+  --soft-accent-shadow: 7px 7px 14px rgb(108 99 255 / 0.3), -7px -7px 14px rgb(255 255 255 / 0.35);
+
+  color: var(--soft-text);
+  background: var(--soft-bg);
+  font-family: var(--soft-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--soft-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--soft-bg);
+}
+
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--soft-accent);
+  outline-offset: 3px;
+}
+
+#app { min-height: 100svh; }
+
+/* 全站共用的 Soft UI 版面節奏，避免各頁各自維護容器與標籤數值。 */
+#app .ui-page {
+  width: min(100%, var(--soft-page-width));
+  min-height: 70svh;
+  margin: 0 auto;
+  padding: var(--soft-page-space) var(--soft-page-gutter) 0;
+}
+
+#app .ui-auth-page {
+  min-height: 70svh;
+  padding: var(--soft-page-space) var(--soft-page-gutter);
+}
+
+#app .eyebrow {
+  color: var(--soft-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+#app .ui-back-link {
+  display: inline-grid;
+  min-height: 46px;
+  place-items: center;
+  padding: 0 16px;
+  border-radius: 14px;
+  color: var(--soft-text);
+  background: var(--soft-bg);
+  box-shadow: var(--soft-raised-small);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+#app .ui-back-link:hover { transform: translateY(-1px); box-shadow: var(--soft-raised-hover); }
+#app .ui-back-link:active { transform: translateY(1px); box-shadow: var(--soft-inset); }
+
+#app .ui-error { color: var(--soft-danger); font-weight: 700; }
+
+@keyframes soft-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
